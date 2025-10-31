@@ -1,120 +1,95 @@
-import 'package:demo/widgets/custom_card.dart';
+import 'package:demo/data/country_data.dart';
+import 'package:demo/pages/course_page.dart';
 import 'package:flutter/material.dart';
-import 'course_page.dart';
-import 'profile_page.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
-
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  int _index = 0;
-
-  final List<Widget> _pages = const [
-    HomeContent(),
-    CoursePage(),
-    ProfilePage(),
-  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('LeloEduk'),
-        backgroundColor: const Color(0xFF1976D2),
+        title: const Text("Pays d’Afrique 🌍"),
+        backgroundColor: const Color(0xFF2E7D32),
+        centerTitle: true,
+        elevation: 0,
       ),
-      drawer: Drawer(
-        child: ListView(
-          children: [
-            const UserAccountsDrawerHeader(
-              decoration: BoxDecoration(color: Color(0xFF1976D2)),
-              accountName: Text('John Doe'),
-              accountEmail: Text('john@example.com'),
-              currentAccountPicture: CircleAvatar(
-                backgroundColor: Colors.white,
-                child: Icon(Icons.person, color: Colors.blueAccent),
+      body: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: GridView.builder(
+          itemCount: countries.length,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            childAspectRatio: 0.85,
+          ),
+          itemBuilder: (context, index) {
+            final country = countries[index];
+            return GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => CountryDetailPage(country: country),
+                  ),
+                );
+              },
+              child: Hero(
+                tag: country.name,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black26,
+                        blurRadius: 8,
+                        offset: const Offset(2, 4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    children: [
+                      ClipRRect(
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(16),
+                        ),
+                        child: Image.asset(
+                          country.image,
+                          height: 120,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: Text(
+                          country.name,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF2E7D32),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        child: Text(
+                          country.description,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.home),
-              title: const Text('Accueil'),
-              onTap: () {
-                setState(() => _index = 0);
-                Navigator.pop(context);
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.book),
-              title: const Text('Cours'),
-              onTap: () {
-                setState(() => _index = 1);
-                Navigator.pop(context);
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.person),
-              title: const Text('Profil'),
-              onTap: () {
-                setState(() => _index = 2);
-                Navigator.pop(context);
-              },
-            ),
-          ],
+            );
+          },
         ),
       ),
-      body: _pages[_index],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _index,
-        selectedItemColor: const Color(0xFF1976D2),
-        onTap: (i) => setState(() => _index = i),
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Accueil'),
-          BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Cours'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'),
-        ],
-      ),
-    );
-  }
-}
-
-class HomeContent extends StatelessWidget {
-  const HomeContent({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: const [
-        Text(
-          "Bienvenue sur LeloEduk 👋",
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-        ),
-        SizedBox(height: 10),
-        Text(
-          "Découvrez nos meilleurs cours pour apprendre à votre rythme !",
-          style: TextStyle(color: Colors.grey),
-        ),
-        SizedBox(height: 20),
-        CustomCard(
-          title: "Cours Flutter Débutant",
-          description:
-              "Apprenez à créer vos premières apps mobiles avec Flutter.",
-          icon: Icons.flutter_dash,
-        ),
-        CustomCard(
-          title: "Introduction à Python",
-          description: "Apprenez la programmation de base avec Python.",
-          icon: Icons.code,
-        ),
-        CustomCard(
-          title: "UI/UX Design",
-          description: "Créez des interfaces attrayantes et modernes.",
-          icon: Icons.design_services,
-        ),
-      ],
     );
   }
 }

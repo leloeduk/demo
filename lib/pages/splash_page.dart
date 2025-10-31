@@ -1,68 +1,60 @@
-import 'dart:async';
+import 'package:demo/pages/home_pro.dart';
 import 'package:flutter/material.dart';
-import 'home_page.dart';
 
-class SplashPage extends StatefulWidget {
-  const SplashPage({super.key});
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
 
   @override
-  State<SplashPage> createState() => _SplashPageState();
+  State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashPageState extends State<SplashPage>
+class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
-  late Animation<double> _fadeAnimation;
+  late Animation<double> _animation;
 
   @override
   void initState() {
     super.initState();
+
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 2),
     );
-    _fadeAnimation = Tween<double>(begin: 0, end: 1).animate(_controller);
+    _animation = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutBack,
+    );
     _controller.forward();
 
-    Timer(const Duration(seconds: 3), () {
+    Future.delayed(const Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const HomePage()),
+        MaterialPageRoute(builder: (_) => const HomeScreen()),
       );
     });
   }
 
   @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1976D2),
-      body: FadeTransition(
-        opacity: _fadeAnimation,
-        child: Center(
+      backgroundColor: Colors.redAccent,
+      body: Center(
+        child: ScaleTransition(
+          scale: _animation,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: const [
-              Icon(Icons.school, color: Colors.white, size: 100),
+              Icon(Icons.shopping_bag_rounded, color: Colors.white, size: 100),
               SizedBox(height: 20),
               Text(
-                'LeloEduk 2025',
+                "LeloShop",
                 style: TextStyle(
-                  fontSize: 28,
                   color: Colors.white,
+                  fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.2,
+                  letterSpacing: 1.5,
                 ),
-              ),
-              SizedBox(height: 10),
-              Text(
-                'Apprenez. Progressez. Réussissez.',
-                style: TextStyle(color: Colors.white70, fontSize: 16),
               ),
             ],
           ),

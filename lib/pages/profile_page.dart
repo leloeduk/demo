@@ -1,28 +1,37 @@
 import 'package:flutter/material.dart';
 
-class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
+class CityDetailPage extends StatelessWidget {
+  final Map<String, String> city;
+
+  const CityDetailPage({super.key, required this.city});
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: const [
-          CircleAvatar(
-            radius: 50,
-            backgroundColor: Colors.blueAccent,
-            child: Icon(Icons.person, size: 60, color: Colors.white),
-          ),
-          SizedBox(height: 15),
-          Text(
-            "John Doe",
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-          ),
-          Text("Étudiant Flutter", style: TextStyle(color: Colors.grey)),
-          SizedBox(height: 20),
-          Text("Niveau : Débutant"),
-        ],
+    return Scaffold(
+      backgroundColor: const Color(0xFFFFF8E1),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF2E7D32),
+        title: Text(city['name']!),
+        centerTitle: true,
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            ClipRRect(
+              borderRadius: const BorderRadius.vertical(
+                bottom: Radius.circular(20),
+              ),
+              child: Image.asset(city['image']!, fit: BoxFit.cover),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Text(
+                city['description']!,
+                style: const TextStyle(fontSize: 16, height: 1.5),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
